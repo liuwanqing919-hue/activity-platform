@@ -1,0 +1,144 @@
+.canvas-container {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 24px;
+  overflow: auto;
+  background: #1a1a2e;
+
+  // 网格背景
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+
+  .canvas-frame {
+    flex-shrink: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: width 0.3s ease;
+    position: relative;
+
+    .canvas-content {
+      min-height: 100%;
+      padding: 0;
+      position: relative;
+    }
+  }
+
+  .canvas-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    color: #bbb;
+    font-size: 14px;
+    text-align: center;
+  }
+}
+
+// ===================== 组件包裹器 =====================
+
+.component-wrapper {
+  position: relative;
+  cursor: pointer;
+  transition: outline 0.15s ease;
+  outline: 2px solid transparent;
+  outline-offset: -1px;
+
+  &:hover {
+    outline: 2px dashed #1890ff;
+  }
+
+  &.selected {
+    outline: 2px solid #1890ff;
+    z-index: 10;
+  }
+
+  &.hovered {
+    outline: 2px dashed #52c41a;
+  }
+
+  // 选中时的操作工具栏
+  .component-toolbar {
+    position: absolute;
+    top: -32px;
+    right: 0;
+    display: flex;
+    gap: 2px;
+    background: #1890ff;
+    border-radius: 4px 4px 0 0;
+    padding: 2px 4px;
+    z-index: 20;
+    animation: fadeInDown 0.15s ease;
+
+    .ant-btn-text {
+      color: #fff !important;
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+      &:hover {
+        background: rgba(255, 255, 255, 0.2) !important;
+      }
+      &:disabled {
+        color: rgba(255, 255, 255, 0.4) !important;
+      }
+    }
+  }
+
+  // 组件类型标签
+  .component-tag {
+    position: absolute;
+    top: -32px;
+    left: 0;
+    background: #1890ff;
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px 4px 0 0;
+    white-space: nowrap;
+    z-index: 20;
+    animation: fadeInDown 0.15s ease;
+  }
+
+  .component-content {
+    width: 100%;
+    min-height: 20px;
+    overflow: visible;
+    box-sizing: border-box;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ===================== 拖拽放置指示 =====================
+
+.component-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #1890ff;
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 15;
+}
+
+.component-wrapper.hovered::after {
+  opacity: 1;
+}

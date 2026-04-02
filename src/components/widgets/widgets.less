@@ -1,0 +1,728 @@
+// ===================== 基础组件样式 =====================
+
+.widget-text {
+  width: 100%;
+  word-break: break-word;
+}
+
+.widget-image {
+  .image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #bbb;
+    font-size: 14px;
+  }
+}
+
+.widget-button {
+  display: flex;
+  justify-content: center;
+}
+
+.widget-divider {
+  width: 100%;
+}
+
+.widget-navbar {
+  width: 100%;
+  .navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 44px;
+    padding: 0 16px;
+  }
+  .navbar-title {
+    font-size: 17px;
+    font-weight: 600;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.widget-progress {
+  width: 100%;
+  padding: 4px 0;
+}
+
+.widget-rich-text {
+  width: 100%;
+}
+
+// ===================== 媒体组件样式 =====================
+
+.widget-carousel {
+  .carousel-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #bbb;
+    font-size: 14px;
+  }
+}
+
+.widget-video {
+  .video-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+  }
+}
+
+// ===================== 表单组件样式 =====================
+
+.widget-input,
+.widget-select,
+.widget-checkbox {
+  width: 100%;
+  padding: 4px 0;
+}
+
+// ===================== 营销组件样式 =====================
+
+.widget-countdown {
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+  .countdown-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .countdown-blocks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .countdown-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .countdown-value {
+      font-size: 36px;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 6px 14px;
+      min-width: 64px;
+    }
+    .countdown-unit {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 6px;
+    }
+  }
+  .countdown-sep {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  &.theme-light {
+    color: #333;
+    .countdown-value {
+      background: rgba(0, 0, 0, 0.06);
+    }
+    .countdown-sep { color: #999; }
+  }
+  &.theme-red { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+  &.theme-gold { background: linear-gradient(135deg, #f9ca24, #f0932b); color: #333; }
+}
+
+.widget-coupon {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  .coupon-left {
+    width: 140px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    padding: 16px 12px;
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .coupon-value {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .coupon-condition {
+      font-size: 10px;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+  }
+  .coupon-right {
+    flex: 1;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    .coupon-valid {
+      font-size: 11px;
+      color: #999;
+    }
+    .coupon-desc {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .coupon-action {
+      margin-top: 8px;
+    }
+  }
+}
+
+.widget-lottery {
+  text-align: center;
+  .lottery-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #333;
+  }
+  .lottery-wheel-container {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    margin: 0 auto;
+    .lottery-wheel {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+      position: relative;
+      border: 4px solid #ff4757;
+    }
+    .wheel-prize {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: 0 0;
+      text-align: center;
+      color: #333;
+      font-weight: 600;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      color: #ff4757;
+      z-index: 2;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+    .wheel-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+  }
+  .lottery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 460px;
+    margin: 0 auto;
+    .lottery-grid-cell {
+      height: 100px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #f0f0f0;
+      .grid-prize-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: #333;
+      }
+    }
+    .lottery-grid-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  .lottery-result {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ff4757;
+    animation: bounceIn 0.5s ease;
+  }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.widget-ranking {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  .ranking-header {
+    padding: 14px 16px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .ranking-list {
+    padding: 8px 0;
+    max-height: 350px;
+    overflow-y: auto;
+  }
+  .ranking-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    transition: background 0.2s;
+    &:hover { background: #f9f9f9; }
+    &.top-3 { background: #fffdf5; }
+    .ranking-rank {
+      width: 32px;
+      text-align: center;
+      font-size: 16px;
+    }
+    .ranking-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 10px;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #666;
+      img { width: 100%; height: 100%; object-fit: cover; }
+    }
+    .ranking-info {
+      flex: 1;
+      .ranking-name {
+        font-size: 14px;
+        color: #333;
+      }
+    }
+    .ranking-value {
+      font-size: 15px;
+      font-weight: 700;
+      min-width: 60px;
+      text-align: right;
+    }
+  }
+  .ranking-empty {
+    text-align: center;
+    padding: 40px;
+    color: #ccc;
+  }
+}
+
+// ===================== 弹窗样式 =====================
+
+.widget-modal-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  border: 2px dashed #d9d9d9;
+  border-radius: 8px;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.widget-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease;
+}
+
+.widget-modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 300px;
+  max-width: 90vw;
+  position: relative;
+  animation: slideUp 0.3s ease;
+  .modal-close {
+    position: absolute;
+    top: 8px; right: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    color: #999;
+    &:hover { color: #333; }
+  }
+  .modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 16px;
+    color: #333;
+  }
+  .modal-content {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+// ===================== 布局组件样式 =====================
+
+.widget-container {
+  min-height: 40px;
+  position: relative;
+}
+
+.widget-spacer {
+  position: relative;
+  &:hover .spacer-guide {
+    display: block;
+  }
+  .spacer-guide {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.05);
+    color: #999;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+}
+
+.widget-grid {
+  min-height: 40px;
+}
+
+// ===================== 砸金蛋 =====================
+
+.widget-smash-egg {
+  padding: 16px;
+  border-radius: 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(245, 166, 35, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(255, 215, 0, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .smash-egg-header {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .smash-egg-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  .smash-egg-subtitle {
+    font-size: 15px;
+    color: #999;
+    margin-top: 6px;
+  }
+
+  .smash-egg-container {
+    position: relative;
+    padding: 20px 0;
+  }
+
+  .smash-egg-row {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+
+  .smash-egg-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 110px;
+  }
+
+  // ---- 金蛋本体 ----
+  .smash-egg-egg {
+    position: relative;
+    transition: transform 0.1s;
+    user-select: none;
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .smash-egg-body {
+    width: 96px;
+    height: 120px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: 0 4px 20px rgba(245, 166, 35, 0.3) !important;
+    }
+  }
+
+  .smash-egg-highlight {
+    position: absolute;
+    width: 30px;
+    height: 40px;
+    top: 18px;
+    left: 20px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.6) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .smash-egg-question {
+    font-size: 40px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-top: 4px;
+  }
+
+  .smash-egg-shadow {
+    width: 76px;
+    height: 10px;
+    margin: 8px auto 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.12) 0%, transparent 70%);
+  }
+
+  // ---- 金蛋摇动动画 ----
+  .egg-shaking {
+    animation: eggShake 0.5s ease-in-out;
+  }
+
+  @keyframes eggShake {
+    0%   { transform: rotate(0deg); }
+    10%  { transform: rotate(-12deg) scale(1.05); }
+    20%  { transform: rotate(12deg) scale(1.05); }
+    30%  { transform: rotate(-10deg) scale(1.03); }
+    40%  { transform: rotate(10deg) scale(1.03); }
+    50%  { transform: rotate(-8deg) scale(1.02); }
+    60%  { transform: rotate(8deg); }
+    70%  { transform: rotate(-4deg); }
+    80%  { transform: rotate(4deg); }
+    90%  { transform: rotate(-2deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  // ---- 砸开后的状态 ----
+  .smash-egg-opened {
+    position: relative;
+    width: 96px;
+    height: 120px;
+  }
+
+  .smash-egg-halves {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 120px;
+  }
+
+  .smash-egg-half {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    border: 2px dashed rgba(245, 166, 35, 0.3);
+    backdrop-filter: blur(1px);
+  }
+
+  .smash-egg-half-left {
+    clip-path: polygon(0 0, 55% 0, 45% 100%, 0 100%);
+    animation: halfLeft 0.4s ease-out forwards;
+  }
+
+  .smash-egg-half-right {
+    clip-path: polygon(55% 0, 100% 0, 100% 100%, 45% 100%);
+    animation: halfRight 0.4s ease-out forwards;
+  }
+
+  @keyframes halfLeft {
+    from { transform: translateX(0) rotate(0); opacity: 1; }
+    to   { transform: translateX(-8px) rotate(-8deg); opacity: 0.7; }
+  }
+
+  @keyframes halfRight {
+    from { transform: translateX(0) rotate(0); opacity: 1; }
+    to   { transform: translateX(8px) rotate(8deg); opacity: 0.7; }
+  }
+
+  .smash-egg-prize-reveal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border: 3px solid #F5A623;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #333;
+    white-space: nowrap;
+    z-index: 2;
+    animation: bounceIn 0.5s ease-out;
+    box-shadow: 0 2px 12px rgba(245, 166, 35, 0.2);
+  }
+
+  // ---- 碎蛋粒子特效 ----
+  .smash-egg-particles {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .smash-egg-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    animation: particleBurst 0.8s ease-out forwards;
+
+    @keyframes particleBurst {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--px), var(--py)) rotate(720deg) scale(0);
+        opacity: 0;
+      }
+    }
+  }
+
+  // ---- 标签 ----
+  .smash-egg-label {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #999;
+  }
+
+  // ---- 结果弹窗 ----
+  .smash-egg-result {
+    margin-top: 20px;
+    padding: 16px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    animation: bounceIn 0.4s ease-out;
+
+    .smash-egg-result-text {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 12px;
+    }
+  }
+
+  .smash-egg-close-btn {
+    padding: 8px 24px;
+    border: none;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+}
+
+.widget-tabs {
+  width: 100%;
+}
